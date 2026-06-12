@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jilbert Burgers - Menú Digital</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, sans-serif; }
+        body { background-color: #121212; color: #ffffff; padding-bottom: 90px; }
+        header { background-color: #1a1a1a; text-align: center; padding: 25px 15px; border-bottom: 3px solid #ff6600; }
+        header h1 { color: #ff6600; font-size: 28px; margin-bottom: 5px; font-weight: bold; }
+        header p { color: #aaaaaa; font-size: 14px; font-style: italic; }
+        .container { max-width: 600px; margin: 0 auto; padding: 15px; }
+        .section-title { color: #ff6600; margin: 25px 0 12px 0; font-size: 18px; border-left: 4px solid #ff6600; padding-left: 10px; font-weight: bold; }
+        .product-card { background: #1e1e1e; border-radius: 12px; padding: 15px; margin-bottom: 15px; border: 1px solid #2a2a2a; }
+        .product-info h3 { font-size: 16px; margin-bottom: 5px; color: #fff; font-weight: 600; }
+        .product-info p { font-size: 13px; color: #aaaaaa; margin-bottom: 12px; line-height: 1.4; }
+        .product-price { color: #ff6600; font-weight: bold; font-size: 17px; }
+        .controls { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; border-top: 1px solid #2a2a2a; padding-top: 12px; }
+        .controls span { color: #dddddd; font-size: 14px; }
+        .qty-wrapper { display: flex; align-items: center; gap: 10px; }
+        .btn-qty { background: #ff6600; color: white; border: none; width: 34px; height: 34px; border-radius: 50%; font-size: 20px; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+        .btn-qty:active { background: #cc5200; }
+        .qty-num { font-size: 17px; font-weight: bold; width: 25px; text-align: center; color: #fff; }
+        .footer-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #1a1a1a; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; border-top: 2px solid #2a2a2a; z-index: 1000; }
+        .total-box { font-size: 16px; font-weight: bold; color: #aaa; }
+        .total-box span { color: #ff6600; font-size: 22px; margin-left: 5px; font-weight: 800; }
+        .btn-order { background: #25d366; color: white; border: none; padding: 12px 22px; font-size: 15px; font-weight: bold; border-radius: 25px; cursor: pointer; box-shadow: 0 4px 10px rgba(37, 211, 102, 0.3); }
+        .btn-order:active { background: #1ebea5; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Jilbert Burgers</h1>
+    <p>🛵 Puro delivery en toda Maracay</p>
+</header>
+
+<div class="container">
+    <div class="section-title">🍗 Hamburguesas de Pollo Crispy</div>
+    
+    <div class="product-card">
+        <div class="product-info">
+            <h3>Hamburguesa de Pollo Crispy Normal</h3>
+            <p>Pollo crispy crujiente, vegetales frescos y las mejores salsas de la casa.</p>
+            <div class="product-price">$8.50</div>
+        </div>
+        <div class="controls">
+            <span>Cantidad:</span>
+            <div class="qty-wrapper">
+                <button class="btn-qty" onclick="changeQty('p1', -1)">-</button>
+                <span id="qty-p1" class="qty-num">0</span>
+                <button class="btn-qty" onclick="changeQty('p1', 1)">+</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="product-card">
+        <div class="product-info">
+            <h3>Hamburguesa de Pollo Crispy Especial</h3>
+            <p>Pollo crispy con extra de queso, tocino crujiente y huevo.</p>
+            <div class="product-price">$10.00</div>
+        </div>
+        <div class="controls">
+            <span>Cantidad:</span>
+            <div class="qty-wrapper">
+                <button class="btn-qty" onclick="changeQty('p2', -1)">-</button>
+                <span id="qty-p2" class="qty-num">0</span>
+                <button class="btn-qty" onclick="changeQty('p2', 1)">+</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="section-title">🍔 Hamburguesas de Carne</div>
+    
+    <div class="product-card">
+        <div class="product-info">
+            <h3>Hamburguesa de Carne Normal</h3>
+            <p>Carne de primera calidad a la parrilla, vegetales seleccionados y salsas.</p>
+            <div class="product-price">$8.50</div>
+        </div>
+        <div class="controls">
+            <span>Cantidad:</span>
+            <div class="qty-wrapper">
+                <button class="btn-qty" onclick="changeQty('p3', -1)">-</button>
+                <span id="qty-p3" class="qty-num">0</span>
+                <button class="btn-qty" onclick="changeQty('p3', 1)">+</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="product-card">
+        <div class="product-info">
+            <h3>Hamburguesa de Carne Especial</h3>
+            <p>Excelente carne con jamón, queso fundido, tocino y huevo.</p>
+            <div class="product-price">$10.00</div>
+        </div>
+        <div class="controls">
+            <span>Cantidad:</span>
+            <div class="qty-wrapper">
+                <button class="btn-qty" onclick="changeQty('p4', -1)">-</button>
+                <span id="qty-p4" class="qty-num">0</span>
+                <button class="btn-qty" onclick="changeQty('p4', 1)">+</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="section-title">🍟 Salchipapas</div>
+    
+    <div class="product-card">
+        <div class="product-info">
+            <h3>Salchipapas Grandes</h3>
+            <p>Cama de papas fritas crujientes con abundante salchicha picada y salsas brutales.</p>
+            <div class="product-price">$7.00</div>
+        </div>
+        <div class="controls">
+            <span>Cantidad:</span>
+            <div class="qty-wrapper">
+                <button class="btn-qty" onclick="changeQty('p5', -1)">-</button>
+                <span id="qty-p5" class="qty-num">0</span>
+                <button class="btn-qty" onclick="changeQty('p5', 1)">+</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="product-card">
+        <div class="product-info">
+            <h3>Salchipapa Pequeño</h3>
+            <p>Porción individual de nuestras famosas papas fritas con salchichas.</p>
+            <div class="product-price">$5.00</div>
+        </div>
+        <div class="controls">
+            <span>Cantidad:</span>
+            <div class="qty-wrapper">
+                <button class="btn-qty" onclick="changeQty('p6', -1)">-</button>
+                <span id="qty-p6" class="qty-num">0</span>
+                <button class="btn-qty" onclick="changeQty('p6', 1)">+</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="section-title">🎁 Combos de la Casa</div>
+    
+    <div class="product-card">
+        <div class="product-info">
+            <h3>Combo Enamorados</h3>
+            <p>2 Hamburguesas de Pollo Crispy + 1 Salchipapa + 1 Refresco grande.</p>
+            <div class="product-price">$19.99</div>
+        </div>
+        <div class="controls">
+            <span>Cantidad:</span>
+            <div class="qty-wrapper">
+                <button class="btn-qty" onclick="changeQty('p7', -1)">-</button>
+                <span id="qty-p7" class="qty-num">0</span>
+                <button class="btn-qty" onclick="changeQty('p7', 1)">+</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="footer-bar">
+    <div class="total-box">Total:<span id="total-val">$0.00</span></div>
+    <button class="btn-order" onclick="sendOrder()">Pedir por WhatsApp 💬</button>
+</div>
+
+<script>
+    const products = {
+        p1: { name: "Hamb. Pollo Crispy Normal", price: 8.50, qty: 0 },
+        p2: { name: "Hamb. Pollo Crispy Especial", price: 10.00, qty: 0 },
+        p3: { name: "Hamb. Carne Normal", price: 8.50, qty: 0 },
+        p4: { name: "Hamb. Carne Especial", price: 10.00, qty: 0 },
+        p5: { name: "Salchipapas Grandes", price: 7.00, qty: 0 },
+        p6: { name: "Salchipapa Pequeño", price: 5.00, qty: 0 },
+        p7: { name: "Combo Enamorados", price: 19.99, qty: 0 }
+    };
+
+    function changeQty(id, val) {
+        let currentQty = products[id].qty;
+        currentQty += val;
+        if (currentQty < 0) currentQty = 0;
+        products[id].qty = currentQty;
+        document.getElementById('qty-' + id).innerText = currentQty;
+        calculateTotal();
+    }
+
+    function calculateTotal() {
+        let total = 0;
+        for (let key in products) {
+            total += products[key].qty * products[key].price;
+        }
+        document.getElementById('total-val').innerText = '$' + total.toFixed(2);
+    }
+
+    function sendOrder() {
+        let total = 0;
+        let text = "🍔 *NUEVO PEDIDO - JILBERT BURGERS* 🍔\n\n";
+        let hasItems = false;
+
+        for (let key in products) {
+            if (products[key].qty > 0) {
+                let subtotal = products[key].qty * products[key].price;
+                text += `▪️ ${products[key].qty}x ${products[key].name} ($${subtotal.toFixed(2)})\n`;
+                total += subtotal;
+                hasItems = true;
+            }
+        }
+
+        if (!hasItems) {
+            alert("Por favor, agrega al menos un producto a tu carrito.");
+            return;
+        }
+
+        text += `\n💰 *Total a pagar: $${total.toFixed(2)}*\n\n🛵 _Pedido para Delivery en Maracay_`;
+        
+        // Pega aquí tu número de WhatsApp con el código de Venezuela (58) adelante sin el signo +
+        let phone = "584121234567"; 
+        window.open(`https://wa.me/${phone}?text=${encodeURIComponent(text)}`, '_blank');
+    }
+</script>
+
+</body>
+</html>
